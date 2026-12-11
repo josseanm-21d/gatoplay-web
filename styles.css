@@ -52,7 +52,7 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   transform: rotate(-12deg) scale(1.12);
-  opacity: 0.42;
+  opacity: 0.36;
   will-change: transform;
   animation: wallDrift 38s ease-in-out infinite alternate;
 }
@@ -91,8 +91,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 42%, rgba(14, 90, 111, 0.22) 0%, rgba(10, 11, 14, 0.72) 56%, #0A0B0E 100%),
-    linear-gradient(180deg, #0A0B0E 0%, rgba(10, 11, 14, 0.42) 22%, rgba(10, 11, 14, 0.62) 60%, #0A0B0E 100%);
+    radial-gradient(circle at 32% 40%, rgba(14, 90, 111, 0.22) 0%, rgba(10, 11, 14, 0.78) 58%, #0A0B0E 100%),
+    linear-gradient(180deg, #0A0B0E 0%, rgba(10, 11, 14, 0.48) 20%, rgba(10, 11, 14, 0.72) 65%, #0A0B0E 100%);
 }
 
 @keyframes wallDrift {
@@ -105,7 +105,7 @@ body {
 }
 
 /* =========================================================
-   2. ESTRUCTURA PRINCIPAL Y TOPBAR
+   2. ESTRUCTURA PRINCIPAL Y LOGO PROFESIONAL
    ========================================================= */
 .app-shell {
   position: relative;
@@ -118,77 +118,84 @@ body {
 
 .topbar {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px 14px;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 22px 10px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  text-decoration: none;
 }
 
-.brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 20px rgba(20, 116, 142, 0.35);
+.brand-logo {
+  height: 38px;
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 16px rgba(56, 189, 248, 0.22));
 }
 
-.brand-name {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--text);
-}
-
-.brand-name span {
-  color: var(--accent-bright);
-  margin-left: 2px;
-}
-
-.version-pill {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(18, 20, 24, 0.82);
-  border: 1px solid var(--border);
-  color: #CBD5E1;
-  backdrop-filter: blur(10px);
+@media (min-width: 768px) {
+  .brand-logo {
+    height: 46px;
+    max-width: 250px;
+  }
 }
 
 /* =========================================================
-   3. HERO CENTRAL Y BOTONES
+   3. GRID RESPONSIVE (MÓVIL -> TABLET -> ESCRITORIO)
    ========================================================= */
-.hero {
+.main-stage {
   flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 20px 38px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 24px 22px 40px;
 }
 
-.hero-content {
+.landing-grid {
   width: 100%;
-  max-width: 440px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .landing-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 44px;
+  }
+}
+
+/* =========================================================
+   4. COLUMNA HERO DE DESCARGA
+   ========================================================= */
+.hero-panel {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+@media (min-width: 880px) {
+  .hero-panel {
+    margin: 0;
+    max-width: 500px;
+    text-align: left;
+    align-items: flex-start;
+  }
 }
 
 .eyebrow {
@@ -203,7 +210,7 @@ body {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .eyebrow-dot {
@@ -215,22 +222,22 @@ body {
 }
 
 .hero-title {
-  font-size: clamp(30px, 8vw, 44px);
+  font-size: clamp(30px, 7.5vw, 48px);
   font-weight: 800;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.025em;
   color: #FFFFFF;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .hero-subtitle {
-  font-size: clamp(15.5px, 4.1vw, 17.5px);
+  font-size: clamp(15px, 3.9vw, 17.5px);
   font-weight: 500;
   line-height: 1.55;
   color: #CBD5E1;
-  max-width: 370px;
-  margin-bottom: 30px;
+  max-width: 420px;
+  margin-bottom: 26px;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
 }
 
@@ -241,10 +248,10 @@ body {
 
 .cta-stack {
   width: 100%;
-  max-width: 310px;
+  max-width: 330px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .btn-primary {
@@ -285,7 +292,7 @@ body {
 
 .btn-glass {
   width: 100%;
-  min-height: 50px;
+  min-height: 48px;
   padding: 12px 20px;
   border-radius: 14px;
   border: 1px solid var(--glass-border);
@@ -310,7 +317,7 @@ body {
 }
 
 .meta-strip {
-  margin-top: 22px;
+  margin-top: 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -325,15 +332,192 @@ body {
   opacity: 0.45;
 }
 
+/* =========================================================
+   5. TARJETA PREMIUM $59/MES (ÍCONOS ALINEADOS)
+   ========================================================= */
+.premium-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, rgba(23, 26, 33, 0.92) 0%, rgba(18, 20, 24, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 22px;
+  padding: 24px 22px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .premium-card {
+    padding: 28px 26px;
+  }
+}
+
+.premium-glow {
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 200px;
+  height: 200px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.premium-header {
+  position: relative;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.premium-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  background: rgba(20, 116, 142, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.premium-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.premium-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.premium-price {
+  display: inline-flex;
+  align-items: baseline;
+  color: #FFFFFF;
+}
+
+.price-currency {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  margin-right: 1px;
+}
+
+.price-amount {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.price-period {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.premium-desc {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.premium-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 0 22px;
+}
+
+.premium-features li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.feat-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 11px;
+  background: rgba(14, 90, 111, 0.26);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--accent-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feat-icon svg {
+  display: block;
+}
+
+.feat-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.feat-text strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.feat-text span {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.premium-footer {
+  padding-top: 2px;
+}
+
+.btn-subscribe {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 13px;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  background: rgba(20, 116, 142, 0.22);
+  color: #E2E8F0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: not-allowed;
+}
+
 .footer {
   text-align: center;
-  padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
   font-size: 12px;
   color: #64748B;
 }
 
 /* =========================================================
-   4. BOTTOM SHEET: GUÍA DE INSTALACIÓN APK
+   6. BOTTOM SHEET: GUÍA DE INSTALACIÓN APK
    ========================================================= */
 .sheet-backdrop {
   position: fixed;
@@ -456,7 +640,7 @@ body {
 }
 
 /* =========================================================
-   5. TOAST DE DESCARGA
+   7. TOAST DE DESCARGA
    ========================================================= */
 .toast {
   position: fixed;

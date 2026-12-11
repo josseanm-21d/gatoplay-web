@@ -2,18 +2,10 @@
    CONFIGURACIÓN DE LA PÁGINA DE DESCARGA GATO PLAY
    ========================================================= */
 const CONFIG = {
-  // Enlace directo de respaldo (GitHub Releases o tu Worker /descargar)
+  // Enlace directo de descarga de tu aplicación
   apkUrl: "https://github.com/alfajossems-prog/GatoPlay/releases/latest/download/GatoPlay.apk",
 
-  // Si subes esta página junto a version.json en GitHub Pages,
-  // leerá la versión y el enlace de descarga automáticamente.
-    versionJsonUrl: "https://alfajossems-prog.github.io/GatoPlay/version.json",
-
-  fallbackVersion: "v1.0.15",
-
-
-  // Pósters de fondo para el muro diagonal (TMDB w342: ligeros y rápidos)
-  // Puedes reemplazarlos con cualquier póster de tu catálogo
+  // Pósters de fondo para el muro diagonal
   posters: [
     "https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
     "https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
@@ -39,7 +31,6 @@ const CONFIG = {
   ]
 };
 
-let activeDownloadUrl = CONFIG.apkUrl;
 let toastTimer = null;
 
 function showToast(message) {
@@ -80,43 +71,10 @@ function buildPosterWall() {
   wall.appendChild(frag);
 }
 
-function applyReleaseMeta(versionText, apkUrl) {
-  if (apkUrl) activeDownloadUrl = apkUrl;
-
-  const btn = document.getElementById("btnDownloadApk");
-  const pill = document.getElementById("versionPill");
-  const meta = document.getElementById("metaVersion");
-
-  if (btn) btn.href = activeDownloadUrl;
-
-  const cleanVersion = versionText
-    ? (String(versionText).startsWith("v") ? versionText : "v" + versionText)
-    : CONFIG.fallbackVersion;
-
-  if (pill) pill.textContent = `${cleanVersion} · APK`;
-  if (meta) meta.textContent = `Versión ${cleanVersion}`;
-}
-
-async function loadLatestVersion() {
-  applyReleaseMeta(CONFIG.fallbackVersion, CONFIG.apkUrl);
-  if (!CONFIG.versionJsonUrl) return;
-
-  try {
-    const res = await fetch(`${CONFIG.versionJsonUrl}?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) return;
-    const data = await res.json();
-    const version = data.versionName || data.version || data.latestVersion || CONFIG.fallbackVersion;
-    const url = data.apkUrl || data.downloadUrl || data.url || CONFIG.apkUrl;
-    applyReleaseMeta(version, url);
-  } catch (_) {
-    // En vista previa local de TrebEdit conserva los valores por defecto sin error
-  }
-}
-
 function triggerDownload(e) {
-  if (!activeDownloadUrl || activeDownloadUrl === "#") {
+  if (!CONFIG.apkUrl || CONFIG.apkUrl === "#") {
     if (e) e.preventDefault();
-    showToast("Configura el enlace del APK en app.js");
+    showToast("Configura el enlace de descarga en app.js");
     return;
   }
 
@@ -128,15 +86,20 @@ function triggerDownload(e) {
       label.textContent = original;
     }, 2600);
   }
-  showToast("Descargando Gato Play APK...");
+  showToast("Iniciando descarga de Gato Play...");
 }
 
-function setupModal() {
+function setupUI() {
+  const btnMainDownload = document.getElementById("btnDownloadApk");
+  if (btnMainDownload) {
+    btnMainDownload.href = CONFIG.apkUrl;
+    btnMainDownload.addEventListener("click", triggerDownload);
+  }
+
   const modal = document.getElementById("installModal");
   const btnOpen = document.getElementById("btnOpenGuide");
   const btnClose = document.getElementById("btnCloseGuide");
   const btnGuideDownload = document.getElementById("btnGuideDownload");
-  const btnMainDownload = document.getElementById("btnDownloadApk");
 
   const open = () => modal && modal.classList.remove("hidden");
   const close = () => modal && modal.classList.add("hidden");
@@ -154,15 +117,11 @@ function setupModal() {
     if (e.key === "Escape") close();
   });
 
-  if (btnMainDownload) {
-    btnMainDownload.addEventListener("click", triggerDownload);
-  }
-
   if (btnGuideDownload) {
     btnGuideDownload.addEventListener("click", () => {
       close();
       triggerDownload();
-      window.location.href = activeDownloadUrl;
+      window.location.href = CONFIG.apkUrl;
     });
   }
 }
@@ -172,6 +131,5 @@ document.addEventListener("DOMContentLoaded", () => {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   buildPosterWall();
-  loadLatestVersion();
-  setupModal();
+  setupUI();
 });
