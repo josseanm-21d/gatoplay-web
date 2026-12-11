@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0B0E" />
+  <meta name="description" content="Descarga Gato Play para Android. Películas y series en HD con la mejor experiencia de streaming." />
+  <title>Gato Play — Descargar App Android</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- FONDO: MURO DIAGONAL DE PÓSTERS + VIÑETA OSCURA -->
+  <div class="poster-stage" aria-hidden="true">
+    <div id="posterWall" class="poster-wall"></div>
+    <div class="poster-vignette"></div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="app-shell">
+    <!-- BARRA SUPERIOR MINIMALISTA (SIN LOGIN) -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">GATO<span>PLAY</span></span>
+      </div>
+
+      <span id="versionPill" class="version-pill">Android APK</span>
+    </header>
+
+    <!-- HERO CENTRAL -->
+    <main class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>App oficial para Android</span>
+        </div>
+
+        <h1 class="hero-title">¡Estás tan cerca!</h1>
+
+        <p class="hero-subtitle">
+          Para brindarte la mejor experiencia de streaming, descarga e instala la aplicación
+          <strong>Gato Play</strong> directamente en tu dispositivo.
+        </p>
+
+        <!-- BOTÓN PRINCIPAL DE DESCARGA -->
+        <div class="cta-stack">
+          <a id="btnDownloadApk" href="#" class="btn-primary" download>
+            <svg class="btn-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="btnDownloadText">Descargar Gato Play</span>
+          </a>
+
+          <!-- BOTÓN SECUNDARIO TRASLÚCIDO -->
+          <button type="button" id="btnOpenGuide" class="btn-glass">
+            ¿Cómo instalar en Android?
+          </button>
+        </div>
+
+        <!-- METADATOS DE CONFIANZA -->
+        <div class="meta-strip">
+          <span id="metaVersion">Última versión</span>
+          <span class="meta-sep" aria-hidden="true">•</span>
+          <span>Android 8.0+</span>
+          <span class="meta-sep" aria-hidden="true">•</span>
+          <span>Instalación directa</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Gato Play © <span id="currentYear"></span></span>
+    </footer>
+  </div>
+
+  <!-- MODAL INFERIOR: GUÍA DE INSTALACIÓN APK -->
+  <div id="installModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <div class="sheet-header">
+        <div>
+          <h2 id="sheetTitle" class="sheet-title">Cómo instalar Gato Play</h2>
+          <p class="sheet-sub">Toma menos de 30 segundos en cualquier Android</p>
+        </div>
+        <button type="button" id="btnCloseGuide" class="sheet-close" aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <ol class="steps-list">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>Descarga el archivo APK</strong>
+            <p>Toca el botón azul <em>Descargar Gato Play</em> y espera a que termine la descarga.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>Abre el archivo descargado</strong>
+            <p>Toca la notificación de descarga o entra a <em>Descargas</em> en tu navegador.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>Permite instalar y disfruta</strong>
+            <p>Si Android lo solicita, activa <em>Instalar apps desconocidas</em> para tu navegador y pulsa <strong>Instalar</strong>.</p>
+          </div>
+        </li>
+      </ol>
+
+      <button type="button" id="btnGuideDownload" class="btn-primary btn-compact">
+        Descargar ahora
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST DE CONFIRMACIÓN -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

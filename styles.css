@@ -1,0 +1,476 @@
+:root {
+  --bg: #0A0B0E;
+  --surface: #121418;
+  --surface-2: #171A21;
+  --border: #232730;
+  --accent-dark: #0E5A6F;
+  --accent: #14748E;
+  --accent-bright: #38BDF8;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   1. MURO DIAGONAL DE PÓSTERS + VIÑETA CINEMATOGRÁFICA
+   ========================================================= */
+.poster-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+.poster-wall {
+  position: absolute;
+  inset: -20%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  transform: rotate(-12deg) scale(1.12);
+  opacity: 0.42;
+  will-change: transform;
+  animation: wallDrift 38s ease-in-out infinite alternate;
+}
+
+@media (min-width: 640px) {
+  .poster-wall {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .poster-wall {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 18px;
+  }
+}
+
+.poster-tile {
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #161B24 0%, #0D1016 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.poster-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.85) contrast(1.04);
+}
+
+.poster-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(14, 90, 111, 0.22) 0%, rgba(10, 11, 14, 0.72) 56%, #0A0B0E 100%),
+    linear-gradient(180deg, #0A0B0E 0%, rgba(10, 11, 14, 0.42) 22%, rgba(10, 11, 14, 0.62) 60%, #0A0B0E 100%);
+}
+
+@keyframes wallDrift {
+  0% { transform: rotate(-12deg) scale(1.12) translate3d(0, 0, 0); }
+  100% { transform: rotate(-12deg) scale(1.12) translate3d(-16px, -28px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-wall { animation: none; }
+}
+
+/* =========================================================
+   2. ESTRUCTURA PRINCIPAL Y TOPBAR
+   ========================================================= */
+.app-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.topbar {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(20, 116, 142, 0.35);
+}
+
+.brand-name {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.brand-name span {
+  color: var(--accent-bright);
+  margin-left: 2px;
+}
+
+.version-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(18, 20, 24, 0.82);
+  border: 1px solid var(--border);
+  color: #CBD5E1;
+  backdrop-filter: blur(10px);
+}
+
+/* =========================================================
+   3. HERO CENTRAL Y BOTONES
+   ========================================================= */
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 22px 40px;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(14, 90, 111, 0.24);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #BAE6FD;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 18px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 10px var(--accent-bright);
+}
+
+.hero-title {
+  font-size: clamp(30px, 8vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: clamp(15.5px, 4.1vw, 17.5px);
+  font-weight: 500;
+  line-height: 1.55;
+  color: #CBD5E1;
+  max-width: 370px;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.hero-subtitle strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.cta-stack {
+  width: 100%;
+  max-width: 310px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(20, 116, 142, 0.42);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 12px 34px rgba(56, 189, 248, 0.34);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-compact {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.btn-glass {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #E2E8F0;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.btn-glass:active {
+  transform: scale(0.98);
+}
+
+.meta-strip {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.meta-sep {
+  opacity: 0.45;
+}
+
+.footer {
+  text-align: center;
+  padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  font-size: 12px;
+  color: #64748B;
+}
+
+/* =========================================================
+   4. BOTTOM SHEET: GUÍA DE INSTALACIÓN APK
+   ========================================================= */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 14px;
+}
+
+@media (min-width: 600px) {
+  .sheet-backdrop {
+    align-items: center;
+  }
+}
+
+.sheet-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 14px 20px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  animation: sheetUp 0.22s ease-out;
+}
+
+@keyframes sheetUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: #2D3340;
+  margin: 0 auto 14px;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sheet-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sheet-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.sheet-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #CBD5E1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(20, 116, 142, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent-bright);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.steps-list strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.steps-list p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   5. TOAST DE DESCARGA
+   ========================================================= */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+  transform: translateX(-50%);
+  z-index: 60;
+  background: var(--surface-2);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #E0F2FE;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
