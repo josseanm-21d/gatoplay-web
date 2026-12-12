@@ -3,7 +3,7 @@
    ========================================================= */
 const CONFIG = {
   // Enlace directo de descarga de tu aplicación
-  apkUrl: "https://github.com/alfajossems-prog/GatoPlay/releases/latest/download/GatoPlay.apk",
+  apkUrl: "https://github.com/alfajossems-prog/GatoPlay/releases/download/v1.0.17/GatoPlay_Hibrido.apk",
 
   // Pósters de fondo para el muro diagonal
   posters: [
